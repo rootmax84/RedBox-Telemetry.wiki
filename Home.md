@@ -1,1 +1,1 @@
-* [API exporter for Promethes](https://github.com/rootmax84/RedBox-Telemetry/wiki/API-exporter-for-Prometheus)
+* [API exporter for Prometheus](https://github.com/rootmax84/RedBox-Telemetry/wiki/API-exporter-for-Prometheus)
