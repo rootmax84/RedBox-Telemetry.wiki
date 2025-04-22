@@ -8,12 +8,16 @@ import requests
 # Считываем токен и адрес хоста из переменных окружения
 BEARER_TOKEN = os.getenv("BEARER_TOKEN")
 API_HOST = os.getenv("API_HOST")
+POLL_INTERVAL = os.getenv("POLL_INTERVAL")
 
 if not BEARER_TOKEN:
     raise ValueError("BEARER_TOKEN is not set in environment variables")
 
 if not API_HOST:
     raise ValueError("API_HOST is not set in environment variables")
+
+if not POLL_INTERVAL:
+    raise ValueError("POLL_INTERVAL is not set in environment variables")
 
 # Словарь для хранения метрик
 api_metrics = {}
@@ -111,5 +115,5 @@ if __name__ == "__main__":
     # Опрос API каждые 15 секунд
     while True:
         fetch_data()
-        time.sleep(15)
+        time.sleep(int(POLL_INTERVAL))
 ```
