@@ -61,12 +61,6 @@ def fetch_data():
             metric_time = int(item["time"])  # Время из API (в миллисекундах)
             time_diff = (current_time_ms - metric_time) / 1000  # Разница во времени (в секундах)
 
-            # Проверяем, устарели ли данные
-            if time_diff > MAX_TIME_DIFF:
-                print(f"Skipping outdated metric: {metric_name} (Last updated {time_diff:.2f} seconds ago)")
-                api_metrics[metric_name].labels(description=item["description"], unit=item["unit"]).set(float('nan'))
-                continue
-
             # Если метрика еще не создана, создаем новую
             if metric_name not in api_metrics:
                 api_metrics[metric_name] = Gauge(
@@ -74,6 +68,12 @@ def fetch_data():
                     f"Metric for {item['description']}",
                     ["description", "unit"]  # Используем description и unit как лейблы
                 )
+
+            # Проверяем, устарели ли данные
+            if time_diff > MAX_TIME_DIFF:
+                print(f"Skipping outdated metric: {metric_name} (Last updated {time_diff:.2f} seconds ago)")
+                api_metrics[metric_name].labels(description=item["description"], unit=item["unit"]).set(float('nan'))
+                continue
 
             # Обновляем значение метрики
             api_metrics[metric_name].labels(description=item["description"], unit=item["unit"]).set(float(item["value"]))
