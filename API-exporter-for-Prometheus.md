@@ -112,7 +112,7 @@ if __name__ == "__main__":
     start_http_server(7979)
     print(f"Exporter is running on port 7979 and fetching data from {API_HOST}...")
 
-    # Опрос API каждые 15 секунд
+    # Опрос API каждые POLL_INTERVAL секунд
     while True:
         fetch_data()
         time.sleep(int(POLL_INTERVAL))
