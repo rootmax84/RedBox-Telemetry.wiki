@@ -21,6 +21,19 @@ api_metrics = {}
 # Максимально допустимая разница во времени (например, 5 минут = 300 секунд)
 MAX_TIME_DIFF = 10  # Укажите интервал в секундах
 
+def seconds_to_dhms(seconds):
+    """Конвертирует секунды в формат XX days HH:MM:SS"""
+    seconds = int(seconds)
+    days = seconds // 86400
+    hours = (seconds % 86400) // 3600
+    minutes = (seconds % 3600) // 60
+    seconds = seconds % 60
+
+    if days > 0:
+        return f"{days} days {hours:02d}:{minutes:02d}:{seconds:02d}"
+    else:
+        return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
 def sanitize_metric_name(name):
     """
     Преобразует описание метрики в валидное имя:
@@ -63,6 +76,7 @@ def fetch_data():
 
             # Если метрика еще не создана, создаем новую
             if metric_name not in api_metrics:
+                print(f"New metric {metric_name} added")
                 api_metrics[metric_name] = Gauge(
                     f"api_{metric_name}",  # Префикс "api_" для всех метрик
                     f"Metric for {item['description']}",
@@ -71,7 +85,8 @@ def fetch_data():
 
             # Проверяем, устарели ли данные
             if time_diff > MAX_TIME_DIFF:
-                print(f"Skipping outdated metric: {metric_name} (Last updated {time_diff:.2f} seconds ago)")
+                time_str = seconds_to_dhms(time_diff)
+                print(f"Skipping outdated metric: {metric_name} (Last updated {time_str} ago)")
                 api_metrics[metric_name].labels(description=item["description"], unit=item["unit"]).set(float('nan'))
                 continue
 
