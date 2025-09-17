@@ -30,6 +30,168 @@
       "fieldConfig": {
         "defaults": {
           "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "fieldMinMax": false,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "basemap": {
+          "config": {
+            "server": "streets",
+            "showLabels": true,
+            "theme": "auto"
+          },
+          "layer-tooltip": true,
+          "name": "Layer 0",
+          "noRepeat": false,
+          "opacity": 1,
+          "type": "osm-standard"
+        },
+        "controls": {
+          "mouseWheelZoom": true,
+          "showAttribution": true,
+          "showDebug": false,
+          "showMeasure": false,
+          "showScale": false,
+          "showZoom": true
+        },
+        "layers": [
+          {
+            "config": {
+              "showLegend": true,
+              "style": {
+                "color": {
+                  "fixed": "dark-green"
+                },
+                "opacity": 0.4,
+                "rotation": {
+                  "fixed": 0,
+                  "max": 360,
+                  "min": -360,
+                  "mode": "mod"
+                },
+                "size": {
+                  "fixed": 5,
+                  "max": 15,
+                  "min": 2
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                },
+                "symbolAlign": {
+                  "horizontal": "center",
+                  "vertical": "center"
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetX": 0,
+                  "offsetY": 0,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              }
+            },
+            "location": {
+              "latitude": "api_gps_latitude",
+              "longitude": "api_gps_longitude",
+              "mode": "coords"
+            },
+            "name": "Layer 1",
+            "tooltip": true,
+            "type": "markers"
+          }
+        ],
+        "tooltip": {
+          "mode": "details"
+        },
+        "view": {
+          "allLayers": true,
+          "id": "fit",
+          "lat": 0,
+          "lon": 0,
+          "noRepeat": false,
+          "zoom": 15
+        }
+      },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        {
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "api_gps_longitude",
+          "format": "time_series",
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "lon"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ee6oqh4dixxxca"
+          },
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "api_gps_latitude",
+          "format": "time_series",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "lat"
+        }
+      ],
+      "title": "Tracking",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Time",
+            "mode": "outer"
+          }
+        }
+      ],
+      "type": "geomap"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ee6oqh4dixxxca"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
             "mode": "palette-classic"
           },
           "custom": {
@@ -71,7 +233,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -86,7 +249,7 @@
         "h": 11,
         "w": 24,
         "x": 0,
-        "y": 0
+        "y": 8
       },
       "id": 1,
       "options": {
@@ -102,76 +265,8 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "11.6.0",
+      "pluginVersion": "12.1.1",
       "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_ambient_air_temp",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "M",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_air_fuel_ratio",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "A",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_boost",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "B",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_egt",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "C",
-          "useBackend": false
-        },
         {
           "datasource": {
             "type": "prometheus",
@@ -187,74 +282,6 @@
           "legendFormat": "{{description}} {{unit}}",
           "range": true,
           "refId": "D",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_engine_oil_pressure",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "E",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_ext_temperature",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "F",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_intake_manifold_pressure",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "G",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_rollback",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "H",
           "useBackend": false
         },
         {
@@ -281,57 +308,6 @@
           },
           "disableTextWrap": false,
           "editorMode": "builder",
-          "expr": "api_speed_obd",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "J",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_trip_distance",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "K",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
-          "expr": "api_trip_distance_stored_in_vehicle_profile",
-          "fullMetaSearch": false,
-          "hide": false,
-          "includeNullMetadata": true,
-          "instant": false,
-          "legendFormat": "{{description}} {{unit}}",
-          "range": true,
-          "refId": "L",
-          "useBackend": false
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "ee6oqh4dixxxca"
-          },
-          "disableTextWrap": false,
-          "editorMode": "builder",
           "expr": "api_voltage_obd_adapter",
           "fullMetaSearch": false,
           "hide": false,
@@ -340,6 +316,91 @@
           "legendFormat": "{{description}} {{unit}}",
           "range": true,
           "refId": "N",
+          "useBackend": false
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ee6oqh4dixxxca"
+          },
+          "disableTextWrap": false,
+          "editorMode": "builder",
+          "expr": "api_engine_rpm_x_100",
+          "fullMetaSearch": false,
+          "hide": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "{{description}} {{unit}}",
+          "range": true,
+          "refId": "O",
+          "useBackend": false
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ee6oqh4dixxxca"
+          },
+          "disableTextWrap": false,
+          "editorMode": "builder",
+          "expr": "api_fan_status",
+          "fullMetaSearch": false,
+          "hide": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "{{description}} {{unit}}",
+          "range": true,
+          "refId": "P",
+          "useBackend": false
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ee6oqh4dixxxca"
+          },
+          "disableTextWrap": false,
+          "editorMode": "builder",
+          "expr": "api_intake_air_temperature",
+          "fullMetaSearch": false,
+          "hide": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "{{description}} {{unit}}",
+          "range": true,
+          "refId": "A",
+          "useBackend": false
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ee6oqh4dixxxca"
+          },
+          "disableTextWrap": false,
+          "editorMode": "builder",
+          "expr": "api_motorhours",
+          "fullMetaSearch": false,
+          "hide": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "{{description}} {{unit}}",
+          "range": true,
+          "refId": "B",
+          "useBackend": false
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ee6oqh4dixxxca"
+          },
+          "disableTextWrap": false,
+          "editorMode": "builder",
+          "expr": "api_transmission_temperature_method_2",
+          "fullMetaSearch": false,
+          "hide": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "{{description}} {{unit}}",
+          "range": true,
+          "refId": "C",
           "useBackend": false
         }
       ],
@@ -362,6 +423,6 @@
   "timezone": "browser",
   "title": "RedBox Telemetry stream",
   "uid": "ae6s3nn1cx0cgb",
-  "version": 20
+  "version": 34
 }
 ```
