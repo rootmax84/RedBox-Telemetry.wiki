@@ -1,5 +1,5 @@
 Docker stuff:
-[ratel-api-exporter-docker.tar.gz](https://github.com/user-attachments/files/19899227/ratel-api-exporter-docker.tar.gz)
+[ratel-api-exporter-docker-fixed.tar.gz](https://github.com/user-attachments/files/35612679/ratel-api-exporter-docker-fixed.tar.gz)
 
 ![image](https://github.com/user-attachments/assets/d8212961-a5b4-480e-8d2e-6e810ff66687)
 
